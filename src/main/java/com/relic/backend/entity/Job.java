@@ -18,7 +18,11 @@ import java.time.Instant;
  * whole, not queried piece by piece.
  */
 @Entity
-@Table(name = "job")
+@Table(name = "job", indexes = {
+        @Index(name = "idx_job_type", columnList = "type"),
+        @Index(name = "idx_job_status", columnList = "status"),
+        @Index(name = "idx_job_type_status", columnList = "type, status")
+})
 @Getter
 @Setter
 @NoArgsConstructor

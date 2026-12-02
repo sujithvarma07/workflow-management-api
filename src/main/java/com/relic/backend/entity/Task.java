@@ -11,7 +11,12 @@ import java.time.Instant;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "task")
+@Table(name = "task", indexes = {
+        @Index(name = "idx_task_project_id", columnList = "project_id"),
+        @Index(name = "idx_task_project_id_status", columnList = "project_id, status"),
+        @Index(name = "idx_task_status", columnList = "status"),
+        @Index(name = "idx_task_due_date", columnList = "due_date")
+})
 @Getter
 @Setter
 @NoArgsConstructor

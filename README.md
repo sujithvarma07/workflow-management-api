@@ -274,6 +274,12 @@ Interactive API docs are available once the app is running:
 - **Request tracing**: every request is tagged with a correlation id (an inbound `X-Correlation-Id` header, or a generated one), present in every log line for that request and echoed back on the response.
 - Full design rationale, including what could and couldn't be verified without a live broker/cache/external endpoint in this environment: [`docs/reliability-report.md`](docs/reliability-report.md).
 
+## Week 4 — Testing, Performance, and Deployment Readiness
+
+- **Unit tests**: Mockito-based tests for the business logic a full HTTP integration test only exercises indirectly — the task status state machine, the approval self-approval/ownership rules, the project auto-OWNER-membership fix, chunked bulk-import partial-failure handling, and JWT issuance/validation edge cases. Full breakdown and what's deliberately not covered in [`docs/testing-report.md`](docs/testing-report.md).
+- **Performance**: fixed N+1 queries on every paginated task/approval list endpoint (`@EntityGraph` on the repository methods), added indexes on every foreign key and status column that's actually filtered on, and reviewed (unchanged) connection pool sizing. Full write-up, including what wasn't measured and why, in [`docs/performance-report.md`](docs/performance-report.md).
+- **Deployment readiness**: a multi-stage `Dockerfile` (non-root runtime user), a `docker-compose.yml` for a local Postgres/RabbitMQ/Redis stack, and a production readiness checklist in [`docs/deployment-guide.md`](docs/deployment-guide.md).
+
 ## Documentation
 
 - [`docs/erd.md`](docs/erd.md) — entity relationship diagram, relationships, keys, and indexing notes
@@ -281,4 +287,7 @@ Interactive API docs are available once the app is running:
 - [`docs/role-permission-matrix.md`](docs/role-permission-matrix.md) — what each role can do, including the ownership-based rules
 - [`docs/security-report.md`](docs/security-report.md) — threat model, mitigations, and known limitations
 - [`docs/reliability-report.md`](docs/reliability-report.md) — external integration, async jobs, messaging/DLQ, caching, health checks, and correlation IDs
+- [`docs/performance-report.md`](docs/performance-report.md) — N+1 fixes, indexing, and connection pooling
+- [`docs/testing-report.md`](docs/testing-report.md) — what's unit-tested, what's integration-tested, and what isn't covered yet
+- [`docs/deployment-guide.md`](docs/deployment-guide.md) — running locally, Docker/Compose, and a production readiness checklist
 - [`docs/progress.md`](docs/progress.md) — running log of what's been built

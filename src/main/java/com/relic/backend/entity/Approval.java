@@ -10,7 +10,11 @@ import lombok.Setter;
 import java.time.Instant;
 
 @Entity
-@Table(name = "approval")
+@Table(name = "approval", indexes = {
+        @Index(name = "idx_approval_task_id", columnList = "task_id"),
+        @Index(name = "idx_approval_task_id_status", columnList = "task_id, status"),
+        @Index(name = "idx_approval_status", columnList = "status")
+})
 @Getter
 @Setter
 @NoArgsConstructor

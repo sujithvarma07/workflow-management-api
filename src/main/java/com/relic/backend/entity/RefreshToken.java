@@ -16,7 +16,9 @@ import java.time.Instant;
  * data breach does not hand out usable refresh tokens.
  */
 @Entity
-@Table(name = "refresh_token")
+@Table(name = "refresh_token", indexes = {
+        @Index(name = "idx_refresh_token_user_id", columnList = "user_id")
+})
 @Getter
 @Setter
 @NoArgsConstructor

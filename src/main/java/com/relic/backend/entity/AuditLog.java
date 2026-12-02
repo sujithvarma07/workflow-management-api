@@ -16,7 +16,11 @@ import java.time.Instant;
  * one place to enforce rather than being trusted at every call site.
  */
 @Entity
-@Table(name = "audit_log")
+@Table(name = "audit_log", indexes = {
+        @Index(name = "idx_audit_log_username", columnList = "username"),
+        @Index(name = "idx_audit_log_action", columnList = "action"),
+        @Index(name = "idx_audit_log_timestamp", columnList = "timestamp")
+})
 @Getter
 @Setter
 @NoArgsConstructor
